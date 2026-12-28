@@ -28,7 +28,7 @@ class ContentDrivenRenderingTest {
     fun `renders one highlight card per content entry`() {
         val body = client.toBlocking().retrieve(HttpRequest.GET<Any>("/"), String::class.java)
 
-        assertEquals(3, Regex("""<a class="card" href=""").findAll(body).count())
+        assertEquals(3, Regex("""class="card highlight-card"""").findAll(body).count())
         assertTrue(body.contains("First highlight"))
         assertTrue(body.contains("Second highlight"))
     }

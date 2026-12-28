@@ -33,9 +33,10 @@ internal object PlaceholderContent {
     val site = SiteContent(
         owner = "David Remington",
         resumeUrl = "/resume.pdf",
+        sourceUrl = "https://github.com/david-remington/portfolio-website",
         profiles = listOf(
-            Link("GitHub", "https://github.com/david-remington"),
-            Link("[LinkedIn]", "#"),
+            Link("GitHub", "https://github.com/david-remington", icon = "github"),
+            Link("[LinkedIn]", "#", icon = "linkedin"),
         ),
         hero = Hero(
             role = "Backend engineer",
@@ -62,8 +63,14 @@ internal object PlaceholderContent {
             ),
         ),
         beyondTheCode = "[Non-technical growth: collaboration, ownership, communication.]",
-        toolkit = listOf("Backend", "Databases", "Messaging", "DevOps & CI/CD", "Frontend", "Everyday tools")
-            .map { SkillGroup(it, listOf("[Item]", "[Item]")) },
+        toolkit = listOf(
+            "Backend" to "server",
+            "Databases" to "database",
+            "Messaging" to "layers",
+            "DevOps & CI/CD" to "rocket",
+            "Frontend" to "code",
+            "Everyday tools" to "wrench",
+        ).map { (name, icon) -> SkillGroup(name, listOf("[Item]", "[Item]", "[Item]"), icon) },
         about = About(
             paragraphs = List(2) { "[Narrative paragraph.]" },
             milestones = List(5) { Milestone("[Year]", "[Milestone]") },
