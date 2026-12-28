@@ -60,3 +60,35 @@ Flyway applies migrations on startup. Deployed environments must set `MICRONAUT_
 | `portfolio.contact.rate-limit.refill-period` | `1h` | Time for a client's allowance to refill fully |
 | `portfolio.contact.rate-limit.client-ip-header` | unset | Real-client-IP header set by a trusted proxy |
 | `LOG_FORMAT` (env) | `TEXT` | `TEXT` or `JSON` log output |
+
+## Branching (GitLab Flow)
+
+This repo uses [GitLab Flow](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/)
+with environment branches. Changes always flow downstream, from `main` to `staging` to
+`production`, never the other way.
+
+```
+feature/*  ──PR──▶  main  ──merge──▶  staging  ──merge──▶  production
+```
+
+| Branch | Purpose | Deploys to |
+| --- | --- | --- |
+| `main` | Integration branch. Always builds and passes tests. | Nothing automatically |
+| `staging` | Pre-production. Gets changes by merging `main`. | Staging environment |
+| `production` | What is live at davidremington.com. Gets changes by merging `staging`. | Production |
+
+### Day-to-day workflow
+
+1. Branch from `main` with a descriptive prefix: `feature/`, `fix/`, `chore/` or `docs/`
+   (for example `feature/project-case-studies`).
+2. Open a pull request into `main`. It merges once tests pass.
+3. To release, merge `main` into `staging` and check the staging site.
+4. When staging looks good, merge `staging` into `production`.
+
+### Rules
+
+- Never commit directly to `staging` or `production`; they only receive merges from upstream.
+- **Hotfixes** follow the same direction: fix on a branch from `main`, merge to `main`, then
+  promote through `staging` to `production`. If production can't wait, cherry-pick the fix
+  from `main` into `production`. Never fix `production` first and merge back up.
+- Delete feature branches after they merge.
