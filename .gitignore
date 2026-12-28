@@ -1,0 +1,80 @@
+# ---------------------------------------------------------------------------
+# JetBrains IDEs (IntelliJ IDEA, WebStorm, PyCharm, etc.)
+# Shared project settings (misc.xml, modules.xml, vcs.xml, *.iml) are kept;
+# user-specific and generated files are ignored.
+# ---------------------------------------------------------------------------
+
+# User-specific settings
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/contentModel.xml
+
+# AWS / cloud plugin user settings
+.idea/**/aws.xml
+
+# Generated files
+.idea/**/caches/
+.idea/**/libraries/
+.idea/**/artifacts/
+.idea/**/compiler.xml
+.idea/**/jarRepositories.xml
+
+# Sensitive or high-churn files
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+
+# Editor-based HTTP client requests
+.idea/httpRequests/
+
+# GitHub Copilot / AI assistant state
+.idea/**/copilot*.xml
+
+# File-based project format
+*.iws
+
+# IntelliJ build output
+out/
+
+# Plugin-specific files
+.idea_modules/
+atlassian-ide-plugin.xml
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+# ---------------------------------------------------------------------------
+# macOS
+# ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+# Custom folder icons (the filename ends in a carriage return)
+Icon[\r]
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
