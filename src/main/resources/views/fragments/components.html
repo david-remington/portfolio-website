@@ -1,0 +1,54 @@
+<!doctype html>
+<!--/*
+  Reusable building blocks. Each fragment takes the item it renders as an argument:
+    <li th:each="h : ${site.highlights}" th:insert="~{fragments/components :: highlightCard(${h})}"></li>
+*/-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<a class="card" th:fragment="highlightCard(highlight)" th:href="${highlight.href}">
+    <strong th:text="${highlight.headline}">Headline</strong>
+    <span th:text="${highlight.subline}">Supporting line</span>
+</a>
+
+<article class="project" th:fragment="projectCard(project)">
+    <h3><a th:href="${project.path}" th:text="${project.title}">Project</a></h3>
+    <p th:text="${project.summary}">Summary</p>
+</article>
+
+<article class="card" th:fragment="topicCard(topic)">
+    <h3 th:text="${topic.title}">Topic</h3>
+    <p th:text="${topic.description}">Description</p>
+</article>
+
+<ul class="tags" aria-label="Technologies" th:fragment="tags(tags)">
+    <li th:each="tag : ${tags}" th:text="${tag}">Tech</li>
+</ul>
+
+<figure th:fragment="diagram(architecture)">
+    <!--/* Placeholder until diagrams are designed. */-->
+    <div class="diagram" role="img" th:aria-label="${architecture.diagramDescription}"></div>
+    <figcaption th:text="${architecture.caption}">Caption</figcaption>
+</figure>
+
+<article class="role" th:fragment="role(role)">
+    <h3><span th:text="${role.title}">Role</span> · <span th:text="${role.company}">Company</span></h3>
+    <p class="meta"><span th:text="${role.start}">Start</span> – <span th:text="${role.end}">End</span></p>
+    <ul>
+        <li th:each="point : ${role.points}" th:text="${point}">Point</li>
+    </ul>
+    <p class="meta">Stack: <span th:text="${#strings.listJoin(role.stack, ', ')}">Tech</span></p>
+</article>
+
+<article class="card" th:fragment="educationCard(education)">
+    <h3 th:text="${education.degree}">Degree</h3>
+    <p class="meta">
+        <span th:text="${education.institution}">Institution</span> ·
+        <span th:text="${education.dates}">Dates</span><th:block th:if="${education.grade}"> ·
+        <span th:text="${education.grade}">Grade</span></th:block>
+    </p>
+    <p th:text="${education.coursework}">Coursework</p>
+</article>
+
+</body>
+</html>

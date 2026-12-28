@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${project.title} + ' | ' + ${site.owner}, ${project.summary})}"></head>
+<body id="top">
+<th:block th:replace="~{fragments/layout :: header(${site})}"></th:block>
+
+<main id="main" class="container">
+    <p><a href="/#work">← All work</a></p>
+
+    <article class="case-study">
+        <header>
+            <h1 th:text="${project.title}">Project</h1>
+            <p class="lead" th:text="${project.summary}">Summary</p>
+            <ul th:replace="~{fragments/components :: tags(${project.tags})}"></ul>
+            <p th:if="${project.sourceUrl}"><a th:href="${project.sourceUrl}">Source code</a></p>
+        </header>
+
+        <nav class="case-study-nav" aria-label="On this page">
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#decisions">Key decisions</a></li>
+                <li><a href="#outcome">Outcome</a></li>
+            </ul>
+        </nav>
+
+        <section id="overview" aria-labelledby="overview-title">
+            <h2 id="overview-title">Overview</h2>
+            <p th:text="${project.overview}">Overview</p>
+        </section>
+
+        <section id="architecture" aria-labelledby="architecture-title">
+            <h2 id="architecture-title">Architecture</h2>
+            <figure th:replace="~{fragments/components :: diagram(${project.architecture})}"></figure>
+            <ul>
+                <li th:each="component : ${project.architecture.components}">
+                    <strong th:text="${component.name}">Component</strong>: <span th:text="${component.responsibility}">Responsibility</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="decisions" aria-labelledby="decisions-title">
+            <h2 id="decisions-title">Key decisions</h2>
+            <ul>
+                <li th:each="decision : ${project.decisions}" th:text="${decision}">Decision</li>
+            </ul>
+        </section>
+
+        <section id="outcome" aria-labelledby="outcome-title">
+            <h2 id="outcome-title">Outcome</h2>
+            <p th:text="${project.outcome}">Outcome</p>
+        </section>
+    </article>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer(${site})}"></footer>
+</body>
+</html>

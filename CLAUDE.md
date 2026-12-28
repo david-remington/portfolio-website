@@ -1,7 +1,7 @@
 # Portfolio Website
 
-> Status: scaffolded. The Micronaut app, contact API and tests are in place;
-> page content is placeholder until the content model is settled.
+> Status: scaffolded. The Micronaut app, contact API, page templates and tests
+> are in place; page copy is placeholder (`site/PlaceholderContent.kt`).
 
 ## Goals
 
@@ -23,7 +23,22 @@
 - **Stack:** the site itself is a **Kotlin / Micronaut** application. The
   codebase is part of the portfolio, so keep it clean, idiomatic and well
   tested.
-- **Static content:** Micronaut serves the site's static pages.
+- **Pages:** rendered server-side with Micronaut Views + Thymeleaf. Page HTML
+  is never hand-written per page; it comes from templates and a content model:
+  - **Content:** `site/SiteContent.kt` holds the data classes (highlights,
+    projects, experience, and so on). `SiteContentFactory` supplies the
+    `SiteContent` bean, currently from `PlaceholderContent`. Adding a card,
+    project or milestone means adding an entry there, not new markup.
+  - **Templates:** `src/main/resources/views`. `home.html`, `project.html` and
+    `not-found.html` are pages. `fragments/layout.html` holds the shared
+    `<head>`, header and footer, and `fragments/components.html` holds reusable
+    parameterised fragments (`highlightCard(highlight)`, `projectCard(project)`,
+    and so on). Reuse or add a fragment rather than duplicating markup.
+  - **Routes:** `site/PageController.kt` serves `/` and `/projects/{slug}`
+    (an unknown slug gets the HTML 404 page). Pages link to each other with
+    root-relative URLs (`/#work`), so the shared header works on every page.
+  - Output text with `th:text` (escaped). Avoid `th:utext` unless the content
+    is trusted and needs markup.
 - **Contact endpoint:** an API endpoint where visitors submit their contact
   info. It exists to demonstrate backend fundamentals, so each of these must be
   done properly, not stubbed:
@@ -49,7 +64,9 @@
   (`ratelimit/`). State is per instance; moving to multiple instances means a
   shared store such as Redis. Don't use Micronaut's `HttpClientAddressResolver`
   for the client key: it trusts spoofable forwarding headers by default.
-- **Frontend:** plain HTML/CSS/JS in `src/main/resources/public`, with no build step.
+- **Frontend assets:** plain CSS/JS served statically from
+  `src/main/resources/public`, with no frontend build step or framework. Page
+  HTML lives in the templates above, not in `public/`.
 - **Still to decide:** email notifications for submissions (provider depends on
   hosting).
 - **Hosting / deployment:** under discussion. When deployed behind a proxy, set

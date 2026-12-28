@@ -1,0 +1,42 @@
+<!doctype html>
+<!--/* Page chrome shared by every page: <head>, skip link, header and footer. */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title, description)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Title</title>
+    <meta name="description" th:content="${description}">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<th:block th:fragment="header(site)">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="container nav" aria-label="Primary">
+            <a class="brand" href="/" th:text="${site.owner}">Owner</a>
+            <ul class="nav-links">
+                <li><a href="/#work">Work</a></li>
+                <li><a href="/#experience">Experience</a></li>
+                <li><a href="/#about">About</a></li>
+                <li><a href="/#contact">Contact</a></li>
+                <li><a class="button" th:href="${site.resumeUrl}">Résumé</a></li>
+            </ul>
+        </nav>
+    </header>
+</th:block>
+
+<footer class="site-footer" th:fragment="footer(site)">
+    <div class="container">
+        <ul class="social-links" aria-label="Profiles">
+            <li th:each="profile : ${site.profiles}"><a th:href="${profile.href}" th:text="${profile.label}">Profile</a></li>
+            <li><a th:href="${site.resumeUrl}">Résumé</a></li>
+        </ul>
+        <p>&copy; <span th:text="${site.owner}">Owner</span> · <a href="#top">Back to top</a></p>
+    </div>
+</footer>
+
+</body>
+</html>

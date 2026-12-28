@@ -49,7 +49,7 @@ a { color: var(--accent); }
 
 .brand { font-weight: 700; color: var(--fg); text-decoration: none; }
 
-.nav-links { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
 
 section { padding-block: 2.5rem; }
 
@@ -92,3 +92,34 @@ section { padding-block: 2.5rem; }
 .form-status.success { color: var(--success); }
 
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); padding-block: 1.5rem; }
+
+/* Structural helpers only; visual design is still to be decided. */
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg);
+    color: var(--fg);
+}
+.skip-link:focus { top: 1rem; }
+
+.card-grid,
+.tags,
+.social-links,
+.case-study-nav ul,
+.timeline {
+    list-style: none;
+    padding: 0;
+}
+
+.card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+
+.card { display: block; }
+
+.tags,
+.social-links,
+.case-study-nav ul { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.meta { color: var(--muted); }
