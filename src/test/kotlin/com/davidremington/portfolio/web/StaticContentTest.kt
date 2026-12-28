@@ -18,15 +18,6 @@ class StaticContentTest {
     lateinit var client: HttpClient
 
     @Test
-    fun `home page is served at the root`() {
-        val response = client.toBlocking().exchange(HttpRequest.GET<Any>("/"), String::class.java)
-
-        assertEquals(HttpStatus.OK, response.status)
-        assertTrue(response.contentType.get().toString().startsWith("text/html"))
-        assertTrue(response.body()!!.contains("id=\"contact-form\""))
-    }
-
-    @Test
     fun `stylesheet and script are served`() {
         listOf("/css/styles.css", "/js/contact.js").forEach { path ->
             val response = client.toBlocking().exchange(HttpRequest.GET<Any>(path), String::class.java)

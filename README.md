@@ -1,7 +1,7 @@
 # portfolio-website
 
 Source for [davidremington.com](https://davidremington.com): a Kotlin / Micronaut app that
-serves the site's static pages and a contact API.
+renders the site's pages server-side and serves a contact API.
 
 ## Contact API
 

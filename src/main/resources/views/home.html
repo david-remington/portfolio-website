@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${site.owner} + ' | ' + ${site.hero.role}, ${site.owner} + ', backend engineer working in Java/Spring and Kotlin/Micronaut.')}"></head>
+<body id="top">
+<th:block th:replace="~{fragments/layout :: header(${site})}"></th:block>
+
+<main id="main">
+    <section class="hero container" aria-labelledby="hero-name">
+        <p class="eyebrow" th:text="${site.hero.role}">Role</p>
+        <h1 id="hero-name" th:text="${site.owner}">Owner</h1>
+        <p class="lead" th:text="${site.hero.tagline}">Tagline</p>
+        <p th:text="${site.hero.intro}">Intro</p>
+        <div class="actions">
+            <a class="button" href="#work">View work</a>
+            <a class="button secondary" th:href="${site.resumeUrl}">Résumé</a>
+        </div>
+    </section>
+
+    <section class="highlights container" aria-label="Highlights" th:if="${!site.highlights.isEmpty()}">
+        <ul class="card-grid">
+            <li th:each="highlight : ${site.highlights}"
+                th:insert="~{fragments/components :: highlightCard(${highlight})}"></li>
+        </ul>
+    </section>
+
+    <section id="work" class="container" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+
+        <article class="project featured" th:if="${site.featuredProject}" th:with="featured=${site.featuredProject}">
+            <h3><a th:href="${featured.path}" th:text="${featured.title}">Featured project</a></h3>
+            <p th:text="${featured.summary}">Summary</p>
+            <ul th:replace="~{fragments/components :: tags(${featured.tags})}"></ul>
+            <a class="architecture-preview" th:href="${featured.path} + '#architecture'">
+                <figure th:replace="~{fragments/components :: diagram(${featured.architecture})}"></figure>
+            </a>
+            <a th:href="${featured.path}">Read the case study</a>
+        </article>
+
+        <ul class="card-grid">
+            <li th:each="project : ${site.otherProjects}"
+                th:insert="~{fragments/components :: projectCard(${project})}"></li>
+        </ul>
+    </section>
+
+    <section id="experience" class="container" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ol class="timeline">
+            <li th:each="role : ${site.experience}" th:insert="~{fragments/components :: role(${role})}"></li>
+        </ol>
+
+        <h3>Beyond the code</h3>
+        <p th:text="${site.beyondTheCode}">Beyond the code</p>
+    </section>
+
+    <section id="toolkit" class="container" aria-labelledby="toolkit-title">
+        <h2 id="toolkit-title">Toolkit</h2>
+        <dl class="toolkit">
+            <div th:each="group : ${site.toolkit}">
+                <dt th:text="${group.name}">Group</dt>
+                <dd th:text="${#strings.listJoin(group.items, ' / ')}">Items</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="about" class="container" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p th:each="paragraph : ${site.about.paragraphs}" th:text="${paragraph}">Paragraph</p>
+
+        <h3>Milestones</h3>
+        <ol class="timeline milestones">
+            <li th:each="milestone : ${site.about.milestones}">
+                <strong th:text="${milestone.year}">Year</strong> <span th:text="${milestone.text}">Milestone</span>
+            </li>
+        </ol>
+
+        <h3>In practice</h3>
+        <p th:text="${site.about.inPractice}">In practice</p>
+    </section>
+
+    <section id="education" class="container" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <th:block th:each="education : ${site.education}">
+            <article th:replace="~{fragments/components :: educationCard(${education})}"></article>
+        </th:block>
+    </section>
+
+    <section id="exploring" class="container" aria-labelledby="exploring-title">
+        <h2 id="exploring-title">Currently exploring</h2>
+        <ul class="card-grid">
+            <li th:each="topic : ${site.exploring}" th:insert="~{fragments/components :: topicCard(${topic})}"></li>
+        </ul>
+    </section>
+
+    <section id="contact" class="container" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p th:text="${site.contactIntro}">Contact intro</p>
+        <form id="contact-form" class="contact-form" novalidate>
+            <label>Name
+                <input name="name" type="text" maxlength="100" required autocomplete="name">
+            </label>
+            <label>Email
+                <input name="email" type="email" maxlength="254" required autocomplete="email">
+            </label>
+            <label>Company <span class="optional">(optional)</span>
+                <input name="company" type="text" maxlength="100" autocomplete="organization">
+            </label>
+            <label>Message
+                <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+            </label>
+            <button type="submit">Send</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p><a th:href="${site.resumeUrl}">Download résumé</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer(${site})}"></footer>
+
+<script src="/js/contact.js" defer></script>
+</body>
+</html>
