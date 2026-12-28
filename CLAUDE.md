@@ -81,7 +81,21 @@
   plain `github.com`, or SSH won't use the right key.
 - **Commit identity:** personal (`setgithome` alias sets user.name and user.email
   for this repo).
-- **Default branch:** `main`.
+- **Branching:** GitLab Flow with environment branches (full description in
+  `README.md`). Changes only flow downstream:
+  `feature/*` → PR → `main` → PR → `staging` → PR → `production`.
+  - Start every change on a new branch from an up-to-date `main`, prefixed
+    `feature/`, `fix/`, `chore/` or `docs/`, then open a PR into `main` with
+    `gh pr create --base main`.
+  - Promote with PRs from `main` into `staging`, and from `staging` into
+    `production`. Never open a PR from a feature branch into `staging` or
+    `production`, and never merge back upstream.
+  - Hotfixes also go to `main` first. If production can't wait, cherry-pick the
+    fix from `main` into a branch off `production` and PR it there.
+  - All three branches are protected on GitHub: PRs required (no approval
+    needed), admins included, no force pushes or deletions, conversations must
+    be resolved. Direct `git push` to them will be rejected.
+  - Delete feature branches after merging.
 - **IDE:** IntelliJ IDEA. Shared `.idea/` files and `portfolio-website.iml` are
   tracked; per-user IDE files and macOS files are ignored via `.gitignore`.
 
