@@ -1,0 +1,21 @@
+<configuration>
+
+    <!-- Human-readable output for local development. -->
+    <appender name="TEXT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%cyan(%d{HH:mm:ss.SSS}) %gray([%thread]) %highlight(%-5level) %magenta(%logger{36}) - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- One JSON object per line, for log aggregation in deployed environments. -->
+    <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.JsonEncoder"/>
+    </appender>
+
+    <logger name="http.access" level="info"/>
+
+    <!-- Select the format with LOG_FORMAT=TEXT (default) or LOG_FORMAT=JSON. -->
+    <root level="info">
+        <appender-ref ref="${LOG_FORMAT:-TEXT}"/>
+    </root>
+</configuration>

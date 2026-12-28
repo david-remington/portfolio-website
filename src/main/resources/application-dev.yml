@@ -1,0 +1,7 @@
+# Local development only: connects to the Postgres container described in README.md.
+# The password comes from the DEV_DB_PASSWORD environment variable so it isn't committed.
+datasources:
+  default:
+    url: jdbc:postgresql://localhost:5432/portfolio_site
+    username: admin
+    password: ${DEV_DB_PASSWORD}

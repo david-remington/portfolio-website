@@ -1,0 +1,45 @@
+micronaut:
+  application:
+    name: portfolio-website
+  server:
+    # Reject oversized request bodies before they reach validation.
+    max-request-size: 64KB
+    netty:
+      access-logger:
+        enabled: true
+        logger-name: http.access
+  router:
+    static-resources:
+      default:
+        enabled: true
+        mapping: /**
+        paths: classpath:public
+
+datasources:
+  default:
+    db-type: postgres
+    dialect: POSTGRES
+    driver-class-name: org.postgresql.Driver
+
+flyway:
+  datasources:
+    default:
+      enabled: true
+
+endpoints:
+  health:
+    enabled: true
+    sensitive: false
+    details-visible: NEVER
+
+portfolio:
+  contact:
+    rate-limit:
+      enabled: true
+      # Each client may submit `capacity` messages, refilled gradually over `refill-period`.
+      capacity: 5
+      refill-period: 1h
+      max-tracked-clients: 10000
+      # Leave unset unless the app runs behind a trusted proxy that sets this header
+      # (for example X-Forwarded-For). Otherwise clients could spoof their address.
+      # client-ip-header: X-Forwarded-For

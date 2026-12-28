@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>David Remington | Backend Engineer</title>
+    <meta name="description" content="David Remington, backend engineer working in Java/Spring and Kotlin/Micronaut.">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <nav class="container nav">
+        <a class="brand" href="/">David Remington</a>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="hero container">
+        <h1>Backend engineer</h1>
+        <p class="lead">Java / Spring and Kotlin / Micronaut. Placeholder copy, to be replaced.</p>
+    </section>
+
+    <section id="projects" class="container">
+        <h2>Projects</h2>
+        <p>Project case studies coming soon.</p>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+            <label>Name
+                <input name="name" type="text" maxlength="100" required autocomplete="name">
+            </label>
+            <label>Email
+                <input name="email" type="email" maxlength="254" required autocomplete="email">
+            </label>
+            <label>Company <span class="optional">(optional)</span>
+                <input name="company" type="text" maxlength="100" autocomplete="organization">
+            </label>
+            <label>Message
+                <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+            </label>
+            <button type="submit">Send</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer container">
+    <p>&copy; David Remington</p>
+</footer>
+
+<script src="/js/contact.js" defer></script>
+</body>
+</html>

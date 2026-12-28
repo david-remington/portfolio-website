@@ -1,0 +1,94 @@
+:root {
+    --bg: #ffffff;
+    --fg: #1a1d21;
+    --muted: #5b6470;
+    --accent: #2457c5;
+    --border: #d9dde3;
+    --error: #b3261e;
+    --success: #1e7a3c;
+    --max-width: 52rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121417;
+        --fg: #e6e8eb;
+        --muted: #9aa3ae;
+        --accent: #7aa2ff;
+        --border: #2c3138;
+        --error: #f2827a;
+        --success: #6fcf8f;
+    }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--accent); }
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.site-header { border-bottom: 1px solid var(--border); }
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+}
+
+.brand { font-weight: 700; color: var(--fg); text-decoration: none; }
+
+.nav-links { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+
+section { padding-block: 2.5rem; }
+
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 0.25rem; }
+
+.lead { color: var(--muted); font-size: 1.15rem; }
+
+.contact-form { display: grid; gap: 1rem; max-width: 32rem; }
+
+.contact-form label { display: grid; gap: 0.35rem; font-weight: 600; }
+
+.optional { font-weight: 400; color: var(--muted); }
+
+.contact-form input,
+.contact-form textarea {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+}
+
+.contact-form button {
+    justify-self: start;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+}
+
+.contact-form button:disabled { opacity: 0.6; cursor: wait; }
+
+.form-status { margin: 0; min-height: 1.6em; }
+.form-status.error { color: var(--error); }
+.form-status.success { color: var(--success); }
+
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); padding-block: 1.5rem; }
