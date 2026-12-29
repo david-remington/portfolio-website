@@ -41,6 +41,12 @@
             if (isOpen() && !header.contains(event.target)) setOpen(false);
         });
 
+        // Tabbing out of the header closes the menu, so it can't cover the newly
+        // focused element. (relatedTarget is null when focus leaves the page.)
+        header.addEventListener("focusout", (event) => {
+            if (isOpen() && event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+        });
+
         // Widening past the breakpoint shows the full nav, so drop the open state.
         narrow.addEventListener("change", (event) => {
             if (!event.matches) setOpen(false);

@@ -549,7 +549,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .contact-form input:focus,
 .contact-form textarea:focus {
     border-color: var(--accent);
-    outline: none;
+    /* Transparent rather than none: forced-colors (high-contrast) mode drops the
+       glow and recolours borders, but still draws outlines in a system colour. */
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .contact-form .button { justify-self: start; }
@@ -701,6 +704,12 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
         align-items: stretch;
         gap: 1rem;
         padding: 1rem 1.75rem 1.5rem;
+        /* Fit below the sticky header and scroll within itself, since scrolling
+           the page can't reveal items below a panel attached to the header. */
+        max-height: calc(100vh - var(--header-height) - 1px);
+        max-height: calc(100dvh - var(--header-height) - 1px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         border-bottom: 1px solid var(--border-subtle);
         background: var(--bg);
         box-shadow: var(--shadow-card);
