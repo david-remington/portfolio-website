@@ -27,7 +27,7 @@
     OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
     The following icons are derived from the Feather project and are also
-    covered by the MIT License below: arrow-up, arrow-up-right, calendar, compass, database, server.
+    covered by the MIT License below: arrow-up, arrow-up-right, calendar, compass, database, server, x.
 
     The MIT License (MIT)
 
@@ -141,5 +141,14 @@
   </symbol>
   <symbol id="wrench" viewBox="0 0 24 24">
     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+    <path d="M4 5h16" />
+    <path d="M4 12h16" />
+    <path d="M4 19h16" />
+  </symbol>
+  <symbol id="x" viewBox="0 0 24 24">
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
   </symbol>
 </svg>

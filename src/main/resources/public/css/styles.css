@@ -300,12 +300,35 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
+    min-width: 0;
     margin-right: auto;
     color: var(--heading);
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
 }
+.brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.nav-menu { display: flex; align-items: center; gap: 1.5rem; }
+
+/* Menu button for narrow screens; hidden until nav.js opts in (see the 720px block). */
+.nav-toggle {
+    display: none;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+.nav-toggle:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+/* The button holds a menu icon and a close icon; show the one matching its state. */
+.nav-toggle[aria-expanded="false"] .icon:last-child,
+.nav-toggle[aria-expanded="true"] .icon:first-child { display: none; }
 
 .nav-links { display: flex; gap: 0.25rem; }
 .nav-links a {
@@ -664,13 +687,36 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 
 @media (max-width: 720px) {
-    /* The header wraps to two or more rows here, so it scrolls away instead of
-       sticking; a fixed anchor offset couldn't match its variable height. */
-    :root { --anchor-offset: 1rem; }
-    .site-header { position: static; }
-    .nav { flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 0.75rem; }
-    .nav-links { order: 3; justify-content: space-between; width: calc(100% + 1.2rem); margin-inline: -0.6rem; overflow-x: auto; }
-    .nav-links a { padding: 0.35rem 0.6rem; font-size: 0.9rem; }
+    /* With nav.js: the header stays sticky on one row and the links collapse
+       into a panel opened by the menu button. */
+    .js-nav .nav { gap: 1rem; }
+    .js-nav .nav-toggle { display: inline-grid; }
+    .js-nav .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1rem 1.75rem 1.5rem;
+        border-bottom: 1px solid var(--border-subtle);
+        background: var(--bg);
+        box-shadow: var(--shadow-card);
+    }
+    .js-nav .menu-open .nav-menu { display: flex; }
+    .js-nav .nav-links { flex-direction: column; gap: 0.25rem; }
+    .js-nav .nav-links a { padding: 0.75rem 1rem; border-radius: var(--radius-small); font-size: 1rem; }
+
+    /* Without nav.js: the links wrap onto a second row, so the header scrolls
+       away instead of sticking; a fixed anchor offset couldn't match its height. */
+    html:not(.js-nav) { --anchor-offset: 1rem; }
+    html:not(.js-nav) .site-header { position: static; }
+    html:not(.js-nav) .nav { flex-wrap: wrap; gap: 0.5rem 1rem; padding-block: 0.75rem; }
+    html:not(.js-nav) .nav-menu { display: contents; }
+    html:not(.js-nav) .nav-links { order: 3; justify-content: space-between; width: calc(100% + 1.2rem); margin-inline: -0.6rem; overflow-x: auto; }
+    html:not(.js-nav) .nav-links a { padding: 0.35rem 0.6rem; font-size: 0.9rem; }
 
     .section { padding-block: 4rem; }
     .hero { padding-block: 3rem 6rem; }

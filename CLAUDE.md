@@ -100,6 +100,11 @@
   eyebrows, links, badges, icon tiles and the timeline. Because it matches body
   text, show emphasis with fills, borders or weight, not colour alone. Text on
   green fills uses `--accent-ink`.
+- **Header:** sticky at every width. At 720px and below, `js/nav.js` collapses
+  the links into a menu toggled by a button (closes on link, Escape, outside
+  click). Without JavaScript the links wrap and the header stops sticking, so
+  in-page anchors aren't hidden. Keep the 720px breakpoint in `nav.js` and
+  `styles.css` in step.
 - **Brand mark:** the `brandMark` fragment is a placeholder (dashed tile) until
   a logo exists. Keep the hero free of decorative graphics.
 - **Font:** Plus Jakarta Sans, loaded from Google Fonts in
