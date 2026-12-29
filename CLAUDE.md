@@ -33,7 +33,8 @@
     `not-found.html` are pages. `fragments/layout.html` holds the shared
     `<head>`, header and footer, and `fragments/components.html` holds reusable
     parameterised fragments (`highlightCard(highlight)`, `projectCard(project)`,
-    and so on). Reuse or add a fragment rather than duplicating markup.
+    `roleCard(role)`, and so on). Reuse or add a fragment rather than
+    duplicating markup.
   - **Routes:** `site/PageController.kt` serves `/` and `/projects/{slug}`
     (an unknown slug gets the HTML 404 page). Pages link to each other with
     root-relative URLs (`/#work`), so the shared header works on every page.
