@@ -34,6 +34,24 @@ class ContentDrivenRenderingTest {
     }
 
     @Test
+    fun `renders one role card per experience entry on the timeline, in order`() {
+        val body = client.toBlocking().retrieve(HttpRequest.GET<Any>("/"), String::class.java)
+        val timeline = body.substringAfter("<ol class=\"timeline\">").substringBefore("</ol>")
+
+        assertEquals(ROLES.size, Regex("""<li>\s*<article class="card role-card">""").findAll(timeline).count())
+
+        val positions = ROLES.map { role -> timeline.indexOf(">${role.title}<") }
+        assertTrue(positions.none { it < 0 }, "every role title is on the timeline")
+        assertEquals(positions.sorted(), positions, "roles appear in content order")
+
+        ROLES.forEach { role ->
+            assertTrue(timeline.contains(role.company), "missing company for ${role.title}")
+            role.points.forEach { point -> assertTrue(timeline.contains(point), "missing point for ${role.title}") }
+            assertTrue(timeline.contains(role.stack.joinToString(", ")), "missing stack for ${role.title}")
+        }
+    }
+
+    @Test
     fun `escapes content rather than injecting it as markup`() {
         val body = client.toBlocking().retrieve(HttpRequest.GET<Any>("/"), String::class.java)
 
@@ -53,10 +71,26 @@ class ContentDrivenRenderingTest {
                 Highlight("Second highlight", "Two", "#about"),
                 Highlight("<script>alert(1)</script>", "Three", "#work"),
             ),
+            experience = ROLES,
         )
     }
 
     companion object {
         const val SWITCH = "test.custom-site-content"
+
+        /** Roles with different numbers of points and stack items, newest first. */
+        val ROLES = listOf(
+            Role("Staff Engineer", "Acme", "2025", "Present", listOf("Led the platform team"), listOf("Kotlin", "Micronaut")),
+            Role(
+                "Senior Engineer", "Globex", "2022", "2025",
+                listOf("Cut p99 latency", "Ran on-call"),
+                listOf("Java", "Spring", "Postgres"),
+            ),
+            Role(
+                "Backend Developer", "Initech", "2019", "2022",
+                listOf("Built the billing API", "Wrote integration tests", "Mentored interns"),
+                listOf("Java"),
+            ),
+        )
     }
 }
