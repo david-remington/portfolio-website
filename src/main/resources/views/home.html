@@ -5,35 +5,56 @@
 <th:block th:replace="~{fragments/layout :: header(${site})}"></th:block>
 
 <main id="main">
-    <section class="hero container" aria-labelledby="hero-name">
-        <p class="eyebrow" th:text="${site.hero.role}">Role</p>
-        <h1 id="hero-name" th:text="${site.owner}">Owner</h1>
-        <p class="lead" th:text="${site.hero.tagline}">Tagline</p>
-        <p th:text="${site.hero.intro}">Intro</p>
-        <div class="actions">
-            <a class="button" href="#work">View work</a>
-            <a class="button secondary" th:href="${site.resumeUrl}">Résumé</a>
+    <section class="hero" aria-labelledby="hero-name">
+        <div class="container">
+            <div class="hero-copy">
+                <h1 id="hero-name">
+                    <span th:if="${!site.ownerLeadingNames.isEmpty()}" th:text="${site.ownerLeadingNames}">First</span>
+                    <span th:text="${site.ownerLastName}">Last</span>
+                </h1>
+                <p class="hero-role" th:text="${site.hero.role}">Role</p>
+                <p class="lead" th:text="${site.hero.tagline}">Tagline</p>
+                <p class="muted hero-intro" th:text="${site.hero.intro}">Intro</p>
+                <div class="actions">
+                    <a class="button" th:href="${site.resumeUrl}">
+                        <svg th:replace="~{fragments/components :: svgIcon('file-text')}"></svg> Résumé
+                    </a>
+                    <a class="button button-outline" href="#work">View work</a>
+                    <ul class="icon-links" aria-label="Profiles">
+                        <li th:each="profile : ${site.profiles}"><a th:replace="~{fragments/components :: iconLink(${profile})}"></a></li>
+                        <li><a class="icon-button" href="#contact" aria-label="Contact">
+                            <svg th:replace="~{fragments/components :: svgIcon('mail')}"></svg>
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
+        <a class="hero-scroll-cue" href="#work">Scroll to explore <svg th:replace="~{fragments/components :: svgIcon('arrow-up-right')}"></svg></a>
     </section>
 
-    <section class="highlights container" aria-label="Highlights" th:if="${!site.highlights.isEmpty()}">
+    <section class="container highlights" aria-label="Highlights" th:if="${!site.highlights.isEmpty()}">
         <ul class="card-grid">
             <li th:each="highlight : ${site.highlights}"
                 th:insert="~{fragments/components :: highlightCard(${highlight})}"></li>
         </ul>
     </section>
 
-    <section id="work" class="container" aria-labelledby="work-title">
-        <h2 id="work-title">Selected work</h2>
+    <section id="work" class="container section" aria-labelledby="work-title">
+        <header th:replace="~{fragments/components :: sectionHeader('work-title', 'Portfolio', 'Selected work', 'rocket')}"></header>
 
-        <article class="project featured" th:if="${site.featuredProject}" th:with="featured=${site.featuredProject}">
-            <h3><a th:href="${featured.path}" th:text="${featured.title}">Featured project</a></h3>
-            <p th:text="${featured.summary}">Summary</p>
-            <ul th:replace="~{fragments/components :: tags(${featured.tags})}"></ul>
-            <a class="architecture-preview" th:href="${featured.path} + '#architecture'">
+        <article class="card featured-project" th:if="${site.featuredProject}" th:with="featured=${site.featuredProject}">
+            <a class="featured-visual" th:href="${featured.path} + '#architecture'" aria-label="Architecture overview">
                 <figure th:replace="~{fragments/components :: diagram(${featured.architecture})}"></figure>
             </a>
-            <a th:href="${featured.path}">Read the case study</a>
+            <div class="featured-body">
+                <p class="eyebrow">Featured</p>
+                <h3><a th:href="${featured.path}" th:text="${featured.title}">Featured project</a></h3>
+                <p th:text="${featured.summary}">Summary</p>
+                <ul th:replace="~{fragments/components :: tags(${featured.tags})}"></ul>
+                <a class="card-link" th:href="${featured.path}">
+                    Read the case study <svg th:replace="~{fragments/components :: svgIcon('arrow-up-right')}"></svg>
+                </a>
+            </div>
         </article>
 
         <ul class="card-grid">
@@ -42,75 +63,88 @@
         </ul>
     </section>
 
-    <section id="experience" class="container" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
+    <section id="experience" class="container section" aria-labelledby="experience-title">
+        <header th:replace="~{fragments/components :: sectionHeader('experience-title', 'Career', 'Experience', 'briefcase')}"></header>
         <ol class="timeline">
             <li th:each="role : ${site.experience}" th:insert="~{fragments/components :: role(${role})}"></li>
         </ol>
 
-        <h3>Beyond the code</h3>
-        <p th:text="${site.beyondTheCode}">Beyond the code</p>
+        <div class="card beyond">
+            <h3>Beyond the code</h3>
+            <p th:text="${site.beyondTheCode}">Beyond the code</p>
+        </div>
     </section>
 
-    <section id="toolkit" class="container" aria-labelledby="toolkit-title">
-        <h2 id="toolkit-title">Toolkit</h2>
-        <dl class="toolkit">
-            <div th:each="group : ${site.toolkit}">
-                <dt th:text="${group.name}">Group</dt>
-                <dd th:text="${#strings.listJoin(group.items, ' / ')}">Items</dd>
+    <section id="toolkit" class="container section" aria-labelledby="toolkit-title">
+        <header th:replace="~{fragments/components :: sectionHeader('toolkit-title', 'Stack', 'Toolkit', 'layers')}"></header>
+        <ul class="card-grid skill-grid">
+            <li th:each="group : ${site.toolkit}" th:insert="~{fragments/components :: skillGroupCard(${group})}"></li>
+        </ul>
+    </section>
+
+    <section id="about" class="container section" aria-labelledby="about-title">
+        <header th:replace="~{fragments/components :: sectionHeader('about-title', 'About me', 'About', 'user')}"></header>
+        <div class="card about-card">
+            <div class="about-copy">
+                <p th:each="paragraph : ${site.about.paragraphs}" th:text="${paragraph}">Paragraph</p>
+                <h3>In practice</h3>
+                <p th:text="${site.about.inPractice}">In practice</p>
             </div>
-        </dl>
+            <div>
+                <h3>Milestones</h3>
+                <ol class="milestones">
+                    <li th:each="milestone : ${site.about.milestones}">
+                        <span class="badge" th:text="${milestone.year}">Year</span>
+                        <span th:text="${milestone.text}">Milestone</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
     </section>
 
-    <section id="about" class="container" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <p th:each="paragraph : ${site.about.paragraphs}" th:text="${paragraph}">Paragraph</p>
-
-        <h3>Milestones</h3>
-        <ol class="timeline milestones">
-            <li th:each="milestone : ${site.about.milestones}">
-                <strong th:text="${milestone.year}">Year</strong> <span th:text="${milestone.text}">Milestone</span>
-            </li>
-        </ol>
-
-        <h3>In practice</h3>
-        <p th:text="${site.about.inPractice}">In practice</p>
+    <section id="education" class="container section" aria-labelledby="education-title">
+        <header th:replace="~{fragments/components :: sectionHeader('education-title', 'Education', 'Education', 'graduation-cap')}"></header>
+        <div class="stack">
+            <th:block th:each="education : ${site.education}">
+                <article th:replace="~{fragments/components :: educationCard(${education})}"></article>
+            </th:block>
+        </div>
     </section>
 
-    <section id="education" class="container" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
-        <th:block th:each="education : ${site.education}">
-            <article th:replace="~{fragments/components :: educationCard(${education})}"></article>
-        </th:block>
-    </section>
-
-    <section id="exploring" class="container" aria-labelledby="exploring-title">
-        <h2 id="exploring-title">Currently exploring</h2>
+    <section id="exploring" class="container section" aria-labelledby="exploring-title">
+        <header th:replace="~{fragments/components :: sectionHeader('exploring-title', 'Learning', 'Currently exploring', 'compass')}"></header>
         <ul class="card-grid">
             <li th:each="topic : ${site.exploring}" th:insert="~{fragments/components :: topicCard(${topic})}"></li>
         </ul>
     </section>
 
-    <section id="contact" class="container" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p th:text="${site.contactIntro}">Contact intro</p>
-        <form id="contact-form" class="contact-form" novalidate>
-            <label>Name
-                <input name="name" type="text" maxlength="100" required autocomplete="name">
-            </label>
-            <label>Email
-                <input name="email" type="email" maxlength="254" required autocomplete="email">
-            </label>
-            <label>Company <span class="optional">(optional)</span>
-                <input name="company" type="text" maxlength="100" autocomplete="organization">
-            </label>
-            <label>Message
-                <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
-            </label>
-            <button type="submit">Send</button>
-            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
-        </form>
-        <p><a th:href="${site.resumeUrl}">Download résumé</a></p>
+    <section id="contact" class="container section" aria-labelledby="contact-title">
+        <div class="card contact-card">
+            <div class="contact-intro">
+                <p class="eyebrow">Contact</p>
+                <h2 id="contact-title">Get in touch</h2>
+                <p class="muted" th:text="${site.contactIntro}">Contact intro</p>
+                <a class="card-link" th:href="${site.resumeUrl}">
+                    Download résumé <svg th:replace="~{fragments/components :: svgIcon('arrow-up-right')}"></svg>
+                </a>
+            </div>
+            <form id="contact-form" class="contact-form" novalidate>
+                <label>Name
+                    <input name="name" type="text" maxlength="100" required autocomplete="name">
+                </label>
+                <label>Email
+                    <input name="email" type="email" maxlength="254" required autocomplete="email">
+                </label>
+                <label><span>Company <span class="optional">(optional)</span></span>
+                    <input name="company" type="text" maxlength="100" autocomplete="organization">
+                </label>
+                <label>Message
+                    <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+                </label>
+                <button class="button" type="submit">Send message</button>
+                <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
     </section>
 </main>
 

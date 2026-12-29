@@ -1,53 +1,99 @@
 <!doctype html>
 <!--/*
-  Reusable building blocks. Each fragment takes the item it renders as an argument:
+  Reusable building blocks. Each fragment takes what it renders as arguments:
     <li th:each="h : ${site.highlights}" th:insert="~{fragments/components :: highlightCard(${h})}"></li>
 */-->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<a class="card" th:fragment="highlightCard(highlight)" th:href="${highlight.href}">
-    <strong th:text="${highlight.headline}">Headline</strong>
-    <span th:text="${highlight.subline}">Supporting line</span>
+<!--/* An icon from the sprite in public/img/icons.svg. Decorative: label the surrounding element instead. */-->
+<svg class="icon" aria-hidden="true" focusable="false" th:fragment="svgIcon(name)">
+    <use th:href="${'/img/icons.svg#' + name}"></use>
+</svg>
+
+<!--/* Brand mark next to the owner's name. Placeholder until a logo is designed. */-->
+<span class="brand-mark" aria-hidden="true" th:fragment="brandMark(size)" th:classappend="${size == 'large'} ? 'brand-mark-large'"></span>
+
+<!--/* A square icon button for a Link, falling back to its label when it has no icon. */-->
+<a class="icon-button" th:fragment="iconLink(link)" th:href="${link.href}" th:aria-label="${link.icon} ? ${link.label}">
+    <th:block th:if="${link.icon}"><svg th:replace="~{fragments/components :: svgIcon(${link.icon})}"></svg></th:block>
+    <span th:unless="${link.icon}" th:text="${link.label}">Label</span>
 </a>
 
-<article class="project" th:fragment="projectCard(project)">
+<!--/* Section heading: icon tile, eyebrow, title and a rule. */-->
+<header class="section-header" th:fragment="sectionHeader(headingId, eyebrow, title, icon)">
+    <span class="icon-tile icon-tile-large"><svg th:replace="~{fragments/components :: svgIcon(${icon})}"></svg></span>
+    <div>
+        <p class="eyebrow" th:text="${eyebrow}">Eyebrow</p>
+        <h2 th:id="${headingId}" th:text="${title}">Title</h2>
+    </div>
+</header>
+
+<a class="card highlight-card" th:fragment="highlightCard(highlight)" th:href="${highlight.href}">
+    <strong th:text="${highlight.headline}">Headline</strong>
+    <span class="muted" th:text="${highlight.subline}">Supporting line</span>
+</a>
+
+<article class="card project-card" th:fragment="projectCard(project)">
     <h3><a th:href="${project.path}" th:text="${project.title}">Project</a></h3>
     <p th:text="${project.summary}">Summary</p>
+    <ul th:replace="~{fragments/components :: tags(${project.tags})}"></ul>
+    <a class="card-link" th:href="${project.path}" aria-hidden="true" tabindex="-1">
+        View project <svg th:replace="~{fragments/components :: svgIcon('arrow-up-right')}"></svg>
+    </a>
 </article>
 
 <article class="card" th:fragment="topicCard(topic)">
     <h3 th:text="${topic.title}">Topic</h3>
-    <p th:text="${topic.description}">Description</p>
+    <p class="muted" th:text="${topic.description}">Description</p>
+</article>
+
+<article class="card skill-card" th:fragment="skillGroupCard(group)">
+    <h3>
+        <span class="icon-tile icon-tile-large"><svg th:replace="~{fragments/components :: svgIcon(${group.icon})}"></svg></span>
+        <span th:text="${group.name}">Group</span>
+    </h3>
+    <ul th:replace="~{fragments/components :: tags(${group.items})}"></ul>
 </article>
 
 <ul class="tags" aria-label="Technologies" th:fragment="tags(tags)">
     <li th:each="tag : ${tags}" th:text="${tag}">Tech</li>
 </ul>
 
-<figure th:fragment="diagram(architecture)">
+<figure class="diagram-frame" th:fragment="diagram(architecture)">
     <!--/* Placeholder until diagrams are designed. */-->
     <div class="diagram" role="img" th:aria-label="${architecture.diagramDescription}"></div>
-    <figcaption th:text="${architecture.caption}">Caption</figcaption>
+    <figcaption class="muted" th:text="${architecture.caption}">Caption</figcaption>
 </figure>
 
-<article class="role" th:fragment="role(role)">
-    <h3><span th:text="${role.title}">Role</span> · <span th:text="${role.company}">Company</span></h3>
-    <p class="meta"><span th:text="${role.start}">Start</span> – <span th:text="${role.end}">End</span></p>
-    <ul>
-        <li th:each="point : ${role.points}" th:text="${point}">Point</li>
-    </ul>
-    <p class="meta">Stack: <span th:text="${#strings.listJoin(role.stack, ', ')}">Tech</span></p>
+<article class="card role" th:fragment="role(role)">
+    <span class="icon-tile icon-tile-large"><svg th:replace="~{fragments/components :: svgIcon('briefcase')}"></svg></span>
+    <div>
+        <h3 th:text="${role.title}">Role</h3>
+        <p class="role-meta">
+            <span class="with-icon"><svg th:replace="~{fragments/components :: svgIcon('map-pin')}"></svg><span th:text="${role.company}">Company</span></span>
+            <span class="badge"><svg th:replace="~{fragments/components :: svgIcon('calendar')}"></svg><span th:text="${role.start}">Start</span> – <span th:text="${role.end}">End</span></span>
+        </p>
+        <ul class="points">
+            <li th:each="point : ${role.points}" th:text="${point}">Point</li>
+        </ul>
+        <p class="muted">Stack: <span th:text="${#strings.listJoin(role.stack, ', ')}">Tech</span></p>
+    </div>
 </article>
 
-<article class="card" th:fragment="educationCard(education)">
-    <h3 th:text="${education.degree}">Degree</h3>
-    <p class="meta">
-        <span th:text="${education.institution}">Institution</span> ·
-        <span th:text="${education.dates}">Dates</span><th:block th:if="${education.grade}"> ·
-        <span th:text="${education.grade}">Grade</span></th:block>
-    </p>
-    <p th:text="${education.coursework}">Coursework</p>
+<article class="card education-card" th:fragment="educationCard(education)">
+    <span class="icon-tile icon-tile-large"><svg th:replace="~{fragments/components :: svgIcon('graduation-cap')}"></svg></span>
+    <div>
+        <h3>
+            <span th:text="${education.degree}">Degree</span>
+            <span class="badge" th:if="${education.grade}" th:text="${education.grade}">Grade</span>
+        </h3>
+        <p class="role-meta">
+            <span class="with-icon"><svg th:replace="~{fragments/components :: svgIcon('map-pin')}"></svg><span th:text="${education.institution}">Institution</span></span>
+            <span class="with-icon muted"><svg th:replace="~{fragments/components :: svgIcon('calendar')}"></svg><span th:text="${education.dates}">Dates</span></span>
+        </p>
+        <p class="muted" th:text="${education.coursework}">Coursework</p>
+    </div>
 </article>
 
 </body>

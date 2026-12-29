@@ -56,6 +56,17 @@ class PageControllerTest {
     }
 
     @Test
+    fun `every page has a menu toggle wired to the primary menu`() {
+        listOf("/", content.projects.first().path).forEach { path ->
+            val body = get(path).body()!!
+
+            assertTrue(body.contains("aria-controls=\"primary-menu\""), "$path missing menu toggle")
+            assertTrue(body.contains("id=\"primary-menu\""), "$path missing primary menu")
+            assertTrue(body.contains("src=\"/js/nav.js\""), "$path missing nav script")
+        }
+    }
+
+    @Test
     fun `unknown project returns an html 404 page`() {
         val error = assertThrows<HttpClientResponseException> { get("/projects/does-not-exist") }
 

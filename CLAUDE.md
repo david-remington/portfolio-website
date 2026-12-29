@@ -89,7 +89,32 @@
 
 ## Design direction
 
-- TBD (look and feel, reference sites, accessibility and performance targets)
+- Styles live in `public/css/styles.css`; design tokens are the custom
+  properties at the top. Change a token rather than hard-coding a colour.
+- **Dark theme only.** No light mode or theme toggle: the text colour fails
+  contrast on light backgrounds.
+- **Text:** headings (and the brand name) use `--heading` (near-white
+  `#fafafa`). Body text uses `--text` (`#3DDC84`). Secondary text (meta,
+  captions, descriptions, tags, footer links) uses `--muted` (grey).
+- **Accent:** `--accent` is the same green as body text and marks buttons,
+  eyebrows, links, badges, icon tiles and the timeline. Because it matches body
+  text, show emphasis with fills, borders or weight, not colour alone. Text on
+  green fills uses `--accent-ink`.
+- **Header:** sticky at every width. At 720px and below, `js/nav.js` collapses
+  the links into a menu toggled by a button (closes on link, Escape, outside
+  click). Without JavaScript the links wrap and the header stops sticking, so
+  in-page anchors aren't hidden. Keep the 720px breakpoint in `nav.js` and
+  `styles.css` in step.
+- **Brand mark:** the `brandMark` fragment is a placeholder (dashed tile) until
+  a logo exists. Keep the hero free of decorative graphics.
+- **Font:** Plus Jakarta Sans, loaded from Google Fonts in
+  `fragments/layout.html`.
+- **Icons:** Lucide (ISC) symbols in the sprite `public/img/icons.svg`, rendered
+  with the `svgIcon(name)` fragment. Add icons to the sprite rather than
+  inlining SVGs.
+- **Accessibility:** keep text contrast at WCAG AA (4.5:1) or better, keep
+  visible `:focus-visible` outlines and the skip link, and label icon-only
+  links.
 
 ## Repository conventions
 

@@ -5,9 +5,16 @@
 <head th:fragment="head(title, description)">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
     <title th:text="${title}">Title</title>
     <meta name="description" th:content="${description}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="/css/styles.css">
+    <!--/* Not deferred: it marks <html> before the header renders, so the collapsed
+           menu shows without a flash of the no-JS layout. It wires events on DOMContentLoaded. */-->
+    <script src="/js/nav.js"></script>
 </head>
 
 <body>
@@ -16,25 +23,74 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <nav class="container nav" aria-label="Primary">
-            <a class="brand" href="/" th:text="${site.owner}">Owner</a>
-            <ul class="nav-links">
-                <li><a href="/#work">Work</a></li>
-                <li><a href="/#experience">Experience</a></li>
-                <li><a href="/#about">About</a></li>
-                <li><a href="/#contact">Contact</a></li>
-                <li><a class="button" th:href="${site.resumeUrl}">Résumé</a></li>
-            </ul>
+            <a class="brand" href="/">
+                <span th:replace="~{fragments/components :: brandMark('small')}"></span>
+                <span class="brand-name" th:text="${site.owner}">Owner</span>
+            </a>
+            <!--/* Shown only on narrow screens once nav.js has run; see styles.css. */-->
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Menu">
+                <svg th:replace="~{fragments/components :: svgIcon('menu')}"></svg>
+                <svg th:replace="~{fragments/components :: svgIcon('x')}"></svg>
+            </button>
+            <div class="nav-menu" id="primary-menu">
+                <ul class="nav-links">
+                    <li><a href="/#work">Work</a></li>
+                    <li><a href="/#experience">Experience</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+                <a class="button button-small" th:href="${site.resumeUrl}">Résumé</a>
+            </div>
         </nav>
     </header>
 </th:block>
 
 <footer class="site-footer" th:fragment="footer(site)">
     <div class="container">
-        <ul class="social-links" aria-label="Profiles">
-            <li th:each="profile : ${site.profiles}"><a th:href="${profile.href}" th:text="${profile.label}">Profile</a></li>
-            <li><a th:href="${site.resumeUrl}">Résumé</a></li>
-        </ul>
-        <p>&copy; <span th:text="${site.owner}">Owner</span> · <a href="#top">Back to top</a></p>
+        <div class="footer-grid">
+            <div class="card footer-brand">
+                <span th:replace="~{fragments/components :: brandMark('large')}"></span>
+                <div>
+                    <p class="footer-name" th:text="${site.owner}">Owner</p>
+                    <p class="muted" th:text="${site.hero.role}">Role</p>
+                    <a class="footer-source" th:href="${site.sourceUrl}">
+                        <svg th:replace="~{fragments/components :: svgIcon('github')}"></svg> View source
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Contact</h2>
+                <ul class="footer-list">
+                    <li><a href="/#contact"><svg th:replace="~{fragments/components :: svgIcon('mail')}"></svg> Send a message</a></li>
+                    <li><a th:href="${site.resumeUrl}"><svg th:replace="~{fragments/components :: svgIcon('file-text')}"></svg> Résumé</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Navigation</h2>
+                <ul class="footer-list">
+                    <li><a href="/#work">Work</a></li>
+                    <li><a href="/#experience">Experience</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Social</h2>
+                <ul class="icon-links" aria-label="Profiles">
+                    <li th:each="profile : ${site.profiles}"><a th:replace="~{fragments/components :: iconLink(${profile})}"></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="muted">&copy; <span th:text="${site.owner}">Owner</span></p>
+            <a class="button button-outline button-small back-to-top" href="#top">
+                <svg th:replace="~{fragments/components :: svgIcon('arrow-up')}"></svg> Back to top
+            </a>
+        </div>
     </div>
 </footer>
 

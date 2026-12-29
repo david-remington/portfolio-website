@@ -7,6 +7,8 @@ package com.davidremington.portfolio.site
 data class SiteContent(
     val owner: String,
     val resumeUrl: String,
+    /** Where this site's own source code lives. */
+    val sourceUrl: String,
     val profiles: List<Link>,
     val hero: Hero,
     val highlights: List<Highlight>,
@@ -23,13 +25,18 @@ data class SiteContent(
         require(projects.map { it.slug }.toSet().size == projects.size) { "Project slugs must be unique" }
     }
 
+    /** The owner's name split so the last name can sit on its own line. */
+    val ownerLeadingNames: String get() = owner.substringBeforeLast(' ', missingDelimiterValue = "")
+    val ownerLastName: String get() = owner.substringAfterLast(' ')
+
     val featuredProject: Project? get() = projects.firstOrNull { it.featured }
     val otherProjects: List<Project> get() = projects.filterNot { it == featuredProject }
 
     fun project(slug: String): Project? = projects.firstOrNull { it.slug == slug }
 }
 
-data class Link(val label: String, val href: String)
+/** [icon] names a symbol in `public/img/icons.svg`. */
+data class Link(val label: String, val href: String, val icon: String? = null)
 
 data class Hero(
     val role: String,
@@ -83,7 +90,8 @@ data class Role(
     val stack: List<String>,
 )
 
-data class SkillGroup(val name: String, val items: List<String>)
+/** [icon] names a symbol in `public/img/icons.svg`. */
+data class SkillGroup(val name: String, val items: List<String>, val icon: String = "layers")
 
 data class About(
     val paragraphs: List<String>,

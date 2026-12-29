@@ -19,7 +19,7 @@ class StaticContentTest {
 
     @Test
     fun `stylesheet and script are served`() {
-        listOf("/css/styles.css", "/js/contact.js").forEach { path ->
+        listOf("/css/styles.css", "/js/contact.js", "/js/nav.js", "/img/icons.svg").forEach { path ->
             val response = client.toBlocking().exchange(HttpRequest.GET<Any>(path), String::class.java)
             assertEquals(HttpStatus.OK, response.status, path)
         }
